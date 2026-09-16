@@ -8,7 +8,7 @@ export function CtaFooter() {
       <section className="border-t border-border bg-secondary/30">
         <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:py-24">
           <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
-            Ready to analyse a scan?
+            Ready to analyze a scan?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
             Upload an image and get an AI-assisted multi-cancer assessment in seconds.

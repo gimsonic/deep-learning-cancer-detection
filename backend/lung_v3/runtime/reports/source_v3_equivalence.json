@@ -1,0 +1,126 @@
+{
+  "cohort": "all",
+  "images": 722,
+  "inferences": 1444,
+  "pytorch_device": "cuda",
+  "tensorflow_device": "cpu",
+  "test_accessed": false,
+  "training_performed": false,
+  "bitwise_equivalent": false,
+  "final_prediction_mismatches": [],
+  "stage1_mismatches": [],
+  "all_candidate_location_mismatches": [],
+  "accepted_candidate_location_mismatches": [],
+  "thresholds_identical": true,
+  "preprocessing_identical": true,
+  "max_detector_probability_difference": 2.4437904357910156e-06,
+  "max_candidate_score_difference": 5.413525100084193e-06,
+  "max_final_score_difference": 4.73251470217706e-06,
+  "decision_equivalence_passed": true,
+  "candidate_equivalence_passed": true,
+  "metrics_224": {
+    "pytorch": {
+      "n": 526,
+      "accuracy": 0.8250950570342205,
+      "confusion_matrix": [
+        [
+          316,
+          40,
+          12
+        ],
+        [
+          25,
+          68,
+          8
+        ],
+        [
+          2,
+          5,
+          50
+        ]
+      ]
+    },
+    "keras": {
+      "n": 526,
+      "accuracy": 0.8250950570342205,
+      "confusion_matrix": [
+        [
+          316,
+          40,
+          12
+        ],
+        [
+          25,
+          68,
+          8
+        ],
+        [
+          2,
+          5,
+          50
+        ]
+      ]
+    }
+  },
+  "metrics_512": {
+    "pytorch": {
+      "n": 526,
+      "accuracy": 0.8155893536121673,
+      "confusion_matrix": [
+        [
+          306,
+          39,
+          23
+        ],
+        [
+          23,
+          68,
+          10
+        ],
+        [
+          0,
+          2,
+          55
+        ]
+      ]
+    },
+    "keras": {
+      "n": 526,
+      "accuracy": 0.8155893536121673,
+      "confusion_matrix": [
+        [
+          306,
+          39,
+          23
+        ],
+        [
+          23,
+          68,
+          10
+        ],
+        [
+          0,
+          2,
+          55
+        ]
+      ]
+    }
+  },
+  "original_pt_hashes_unchanged": true,
+  "additional_cached_checks": {
+    "input_metadata_mismatches": [],
+    "original_coordinate_mismatches": [],
+    "candidate_stage1_decision_mismatches": [],
+    "candidate_stage2_decision_mismatches": [],
+    "score_availability_mismatches": [],
+    "candidate_pairs_checked": 28181
+  },
+  "resize_comparison": {
+    "pytorch": 101,
+    "keras": 101
+  },
+  "fresh_original_hash_check": {
+    "files_checked": 22,
+    "changed": []
+  }
+}

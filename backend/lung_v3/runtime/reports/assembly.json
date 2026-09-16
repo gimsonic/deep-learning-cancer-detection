@@ -1,0 +1,40 @@
+{
+  "training_performed": false,
+  "reconversion_performed": false,
+  "source_model_sha256": {
+    "detector_seed123": "7f6a2c7029f5d97ffbbf002369055c401d1a51b4d87c3b34667ff72f4a00a8aa",
+    "detector_seed42": "d228ef7bc61e87fb7e977f8c41b68c3017738b7c500f8c00731707a529a157a4",
+    "balanced_detector_2026": "2a99a966ccd733f94429c3a65bc25c97a5b312090fd2cbe42152f528a682c59b",
+    "classifier_seed123": "151079e1cc92dfd2b6fa3dae9b0f69a00d8d91d19edd33b6134c6ef9416917ae",
+    "classifier_seed42": "ffb863e290c3e27bac9dd54fa573a38e0b5242e922413be86222de3b9d0f639f",
+    "center_123": "3a7e952dba8a2052ffd303b4ba7abdfd7cedcdaf88351c062e5f78c3a488d1d6"
+  },
+  "package_model_sha256": {
+    "normal_vs_abnormal.keras": "a2606903fb5c514d740245384d351fa33677b9d8098f7d7c74d9d7528cf6afcc",
+    "malignant_vs_benign.keras": "afc008e4fa51ab77e19eb9d1c5bf2cc40a5fe2c1852e0df4fdf77d13e97f23d8"
+  },
+  "stages": [
+    {
+      "file": "normal_vs_abnormal.keras",
+      "internal_networks": [
+        "detector_seed123",
+        "detector_seed42",
+        "balanced_detector_2026"
+      ],
+      "all_embedded_weights_bitwise_equal": true,
+      "save_reload_outputs_bitwise_equal": true
+    },
+    {
+      "file": "malignant_vs_benign.keras",
+      "internal_networks": [
+        "classifier_seed123",
+        "classifier_seed42",
+        "center_123"
+      ],
+      "all_embedded_weights_bitwise_equal": true,
+      "save_reload_outputs_bitwise_equal": true
+    }
+  ],
+  "original_pt_files_checked": 22,
+  "original_pt_files_unchanged": true
+}

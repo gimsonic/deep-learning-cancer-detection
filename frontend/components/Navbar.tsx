@@ -31,7 +31,7 @@ export default function Navbar({ step }: { step?: number }) {
 
         {step !== undefined && (
           <div className="hidden md:flex items-center gap-2">
-            {["Select Type", "Upload Scan", "Analyse", "Results"].map((s, i) => (
+            {["Select Type", "Upload Scan", "Analyze", "Results"].map((s, i) => (
               <div key={i} className="flex items-center gap-2">
                 <div className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-all duration-300 ${i < step ? "bg-teal-600 text-white" : i === step ? "border-2 border-teal-500 text-teal-700 bg-teal-50" : "border border-slate-200 text-slate-400 bg-white"}`}>
                   {i < step ? (

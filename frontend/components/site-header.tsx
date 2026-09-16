@@ -57,7 +57,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Button nativeButton={false} render={<Link href="/detect" />}>
             <Activity className="size-4" aria-hidden="true" />
-            Analyse
+            Analyze
           </Button>
         </div>
       </div>

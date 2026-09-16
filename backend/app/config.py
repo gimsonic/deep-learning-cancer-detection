@@ -37,12 +37,12 @@ CANCER_CONFIGS: dict = {
     },
     "lung": {
         "stage1": {
-            "path": MODELS_DIR / "vidmal_stage1_normal_abnormal.keras",
+            "path": MODELS_DIR / "lung_normal_vs_abnormal.keras",
             "threshold": 0.5,
             "classes": ["abnormal", "normal"],
         },
         "stage2": {
-            "path": MODELS_DIR / "vidmal_stage2_benign_malignant.keras",
+            "path": MODELS_DIR / "lung_malignant_vs_benign.keras",
             "threshold": 0.5,
             "classes": ["benign", "malignant"],
         },
@@ -65,12 +65,12 @@ CANCER_CONFIGS: dict = {
     },
     "oral": {
         "stage1": {
-            "path": MODELS_DIR / "siluni_stage1_mobilenetv2.keras", 
+            "path": MODELS_DIR / "oral_efficientnetb3_model_1_(stable).keras", 
             "threshold": 0.5,
             "classes": ["abnormal", "normal"],
         },
         "stage2": {
-            "path": MODELS_DIR / "siluni_stage2_oral.keras", 
+            "path": MODELS_DIR / "oral_efficientnetb3_model_2_(stable).keras", 
             "threshold": 0.5,
             "classes": ["benign", "malignant"],
         },

@@ -1,0 +1,276 @@
+[
+  {
+    "file": "samples/normal_224.tif",
+    "sha256": "081ec03265a674c8fd5cef0c7b902fa97c2e311a724d7457c53682c795bff9c0",
+    "source_validation_path": "dataset_tiff\\malignant\\malignant_LIDC-IDRI-0800_1_101.tif",
+    "size": 224,
+    "label": "NORMAL",
+    "expected": {
+      "verdict": "NORMAL",
+      "stage1": "NORMAL",
+      "abnormal_score": 0.1263895706088114,
+      "normal_score": 0.8736104293911886,
+      "malignant_score": null,
+      "benign_score": null,
+      "candidates": [],
+      "input": {
+        "original_width": 224,
+        "original_height": 224,
+        "scale_x": 2.2857142857142856,
+        "scale_y": 2.2857142857142856,
+        "left": 0,
+        "top": 0,
+        "frames": 1,
+        "frame": 0,
+        "intensity_mode": "auto",
+        "preprocess_version": "ct-window-v1"
+      },
+      "model_version": "ct-tiff-v3-keras-conversion",
+      "review_required": true,
+      "meaning": "No finding crossed the threshold on this slice; patient cancer is not ruled out.",
+      "scope": "Converted V3 research pipeline; see equivalence report before deployment.",
+      "decision_thresholds": {
+        "abnormal_score": 0.4232578090881195,
+        "malignant_score": 0.23299649584217252
+      },
+      "score_note": "Validation-calibrated screening scores, not clinical cancer probabilities."
+    }
+  },
+  {
+    "file": "samples/normal_512.tif",
+    "sha256": "a409d4025608569452197004c0f2eb0039115b763c5d68777fdcf86fd209a6cc",
+    "source_validation_path": "dataset_tiff\\malignant\\malignant_LIDC-IDRI-0800_1_101.tif",
+    "size": 512,
+    "label": "NORMAL",
+    "expected": {
+      "verdict": "NORMAL",
+      "stage1": "NORMAL",
+      "abnormal_score": 0.2261899640904549,
+      "normal_score": 0.7738100359095451,
+      "malignant_score": null,
+      "benign_score": null,
+      "candidates": [],
+      "input": {
+        "original_width": 512,
+        "original_height": 512,
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "left": 0,
+        "top": 0,
+        "frames": 1,
+        "frame": 0,
+        "intensity_mode": "auto",
+        "preprocess_version": "ct-window-v1"
+      },
+      "model_version": "ct-tiff-v3-keras-conversion",
+      "review_required": true,
+      "meaning": "No finding crossed the threshold on this slice; patient cancer is not ruled out.",
+      "scope": "Converted V3 research pipeline; see equivalence report before deployment.",
+      "decision_thresholds": {
+        "abnormal_score": 0.4232578090881195,
+        "malignant_score": 0.23299649584217252
+      },
+      "score_note": "Validation-calibrated screening scores, not clinical cancer probabilities."
+    }
+  },
+  {
+    "file": "samples/benign_224.tif",
+    "sha256": "56bd14091d3329dd881251f2597e9d4f6b9c9732b801861bc355d9c1ec0f9021",
+    "source_validation_path": "dataset_tiff\\benign\\benign_LIDC-IDRI-0248_0_17.tif",
+    "size": 224,
+    "label": "BENIGN",
+    "expected": {
+      "verdict": "BENIGN",
+      "stage1": "ABNORMAL",
+      "abnormal_score": 0.9101451317617798,
+      "normal_score": 0.0898548682382202,
+      "malignant_score": 0.004557570947252601,
+      "benign_score": 0.9954424290527474,
+      "candidates": [
+        {
+          "x": 368.0,
+          "y": 352.0,
+          "score": 0.5468132495880127,
+          "abnormal_raw": 0.6302071213722229,
+          "malignant_raw": 0.012211301364004612,
+          "malignant_score": 0.004557570947252601,
+          "original_xy": [
+            161.0,
+            154.0
+          ]
+        }
+      ],
+      "input": {
+        "original_width": 224,
+        "original_height": 224,
+        "scale_x": 2.2857142857142856,
+        "scale_y": 2.2857142857142856,
+        "left": 0,
+        "top": 0,
+        "frames": 1,
+        "frame": 0,
+        "intensity_mode": "auto",
+        "preprocess_version": "ct-window-v1"
+      },
+      "model_version": "ct-tiff-v3-keras-conversion",
+      "review_required": true,
+      "meaning": "The finding resembles benign-rated nodules.",
+      "scope": "Converted V3 research pipeline; see equivalence report before deployment.",
+      "decision_thresholds": {
+        "abnormal_score": 0.4232578090881195,
+        "malignant_score": 0.23299649584217252
+      },
+      "score_note": "Validation-calibrated screening scores, not clinical cancer probabilities."
+    }
+  },
+  {
+    "file": "samples/benign_512.tif",
+    "sha256": "45e4a2f95db1f49c0f23fdaa84130d3953e3c74f72334e30fdc417dd239131bf",
+    "source_validation_path": "dataset_tiff\\benign\\benign_LIDC-IDRI-0248_0_17.tif",
+    "size": 512,
+    "label": "BENIGN",
+    "expected": {
+      "verdict": "BENIGN",
+      "stage1": "ABNORMAL",
+      "abnormal_score": 0.8913561501229298,
+      "normal_score": 0.10864384987707021,
+      "malignant_score": 0.004205121461557808,
+      "benign_score": 0.9957948785384422,
+      "candidates": [
+        {
+          "x": 368.0,
+          "y": 352.0,
+          "score": 0.5092146396636963,
+          "abnormal_raw": 0.6045321822166443,
+          "malignant_raw": 0.011362110963091254,
+          "malignant_score": 0.004205121461557808,
+          "original_xy": [
+            368.0,
+            352.0
+          ]
+        }
+      ],
+      "input": {
+        "original_width": 512,
+        "original_height": 512,
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "left": 0,
+        "top": 0,
+        "frames": 1,
+        "frame": 0,
+        "intensity_mode": "auto",
+        "preprocess_version": "ct-window-v1"
+      },
+      "model_version": "ct-tiff-v3-keras-conversion",
+      "review_required": true,
+      "meaning": "The finding resembles benign-rated nodules.",
+      "scope": "Converted V3 research pipeline; see equivalence report before deployment.",
+      "decision_thresholds": {
+        "abnormal_score": 0.4232578090881195,
+        "malignant_score": 0.23299649584217252
+      },
+      "score_note": "Validation-calibrated screening scores, not clinical cancer probabilities."
+    }
+  },
+  {
+    "file": "samples/malignant_224.tif",
+    "sha256": "77bde1a578d2bd09d42c8374b0fdf95cee9449afc8c81ee93611c546ca134cd2",
+    "source_validation_path": "dataset_tiff\\malignant\\malignant_LIDC-IDRI-0890_1_58.tif",
+    "size": 224,
+    "label": "MALIGNANT",
+    "expected": {
+      "verdict": "MALIGNANT",
+      "stage1": "ABNORMAL",
+      "abnormal_score": 0.835231879890818,
+      "normal_score": 0.16476812010918196,
+      "malignant_score": 0.2930907294399124,
+      "benign_score": 0.7069092705600877,
+      "candidates": [
+        {
+          "x": 437.3333333333333,
+          "y": 261.3333333333333,
+          "score": 0.5093197822570801,
+          "abnormal_raw": 0.5438821315765381,
+          "malignant_raw": 0.4188072793185711,
+          "malignant_score": 0.2930907294399124,
+          "original_xy": [
+            191.33333333333334,
+            114.33333333333333
+          ]
+        }
+      ],
+      "input": {
+        "original_width": 224,
+        "original_height": 224,
+        "scale_x": 2.2857142857142856,
+        "scale_y": 2.2857142857142856,
+        "left": 0,
+        "top": 0,
+        "frames": 1,
+        "frame": 0,
+        "intensity_mode": "auto",
+        "preprocess_version": "ct-window-v1"
+      },
+      "model_version": "ct-tiff-v3-keras-conversion",
+      "review_required": true,
+      "meaning": "The finding resembles malignant-rated nodules; this is not a confirmed diagnosis.",
+      "scope": "Converted V3 research pipeline; see equivalence report before deployment.",
+      "decision_thresholds": {
+        "abnormal_score": 0.4232578090881195,
+        "malignant_score": 0.23299649584217252
+      },
+      "score_note": "Validation-calibrated screening scores, not clinical cancer probabilities."
+    }
+  },
+  {
+    "file": "samples/malignant_512.tif",
+    "sha256": "f272854fb940a0ba64996f417ee807b2b8ccc0b2db85bea77edb1ade392cb9b5",
+    "source_validation_path": "dataset_tiff\\malignant\\malignant_LIDC-IDRI-0890_1_58.tif",
+    "size": 512,
+    "label": "MALIGNANT",
+    "expected": {
+      "verdict": "MALIGNANT",
+      "stage1": "ABNORMAL",
+      "abnormal_score": 0.9054255650551669,
+      "normal_score": 0.09457443494483309,
+      "malignant_score": 0.8336188478182451,
+      "benign_score": 0.16638115218175487,
+      "candidates": [
+        {
+          "x": 437.3333333333333,
+          "y": 266.6666666666667,
+          "score": 0.5999139547348022,
+          "abnormal_raw": 0.6234021186828613,
+          "malignant_raw": 0.8722067922353745,
+          "malignant_score": 0.8336188478182451,
+          "original_xy": [
+            437.3333333333333,
+            266.6666666666667
+          ]
+        }
+      ],
+      "input": {
+        "original_width": 512,
+        "original_height": 512,
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "left": 0,
+        "top": 0,
+        "frames": 1,
+        "frame": 0,
+        "intensity_mode": "auto",
+        "preprocess_version": "ct-window-v1"
+      },
+      "model_version": "ct-tiff-v3-keras-conversion",
+      "review_required": true,
+      "meaning": "The finding resembles malignant-rated nodules; this is not a confirmed diagnosis.",
+      "scope": "Converted V3 research pipeline; see equivalence report before deployment.",
+      "decision_thresholds": {
+        "abnormal_score": 0.4232578090881195,
+        "malignant_score": 0.23299649584217252
+      },
+      "score_note": "Validation-calibrated screening scores, not clinical cancer probabilities."
+    }
+  }
+]

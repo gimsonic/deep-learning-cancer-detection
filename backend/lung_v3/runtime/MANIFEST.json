@@ -1,0 +1,122 @@
+{
+  "backend.py": {
+    "sha256": "2a3ee2dd742c73f446404987a271d11f747caab2a045c571792210e07ac87e6d",
+    "bytes": 431
+  },
+  "configs/pipeline.json": {
+    "sha256": "e2491d71c8a6326a121756a6ed42cee34fe48fdea90d0c60f9dc4292ec560be7",
+    "bytes": 1639
+  },
+  "configs/selection.json": {
+    "sha256": "6f5f02c92169d11b5dcc38aefc09d5224a57e62f9dcfb1786d82497d29e107d8",
+    "bytes": 1309
+  },
+  "examples/benign_224.json": {
+    "sha256": "99b3c8a33293c887699dff2dfa86f0de7af7a98d7970d65d4607de6f998a77bf",
+    "bytes": 1262
+  },
+  "examples/benign_512.json": {
+    "sha256": "010edae96370965d292b987751b34b41a9cf68d78c4095c2a3648483a491701c",
+    "bytes": 1233
+  },
+  "examples/malignant_224.json": {
+    "sha256": "c50f7e135ebf9c9ec993733d31b282f59dc18837b93cc592e70721511a1937d7",
+    "bytes": 1347
+  },
+  "examples/malignant_512.json": {
+    "sha256": "998db82ccd3b4cf92754ad950c556d0267dacee50579d8a6d1526b12ab68f7be",
+    "bytes": 1317
+  },
+  "examples/normal_224.json": {
+    "sha256": "82e0f41cff51a367203d9e059b56c40eac611085c359866e291dc55e97003073",
+    "bytes": 974
+  },
+  "examples/normal_512.json": {
+    "sha256": "30aafe558193c610e47074fb7e55b0e1114c00b3e9f5a5d8630fb06b0ce88fe4",
+    "bytes": 944
+  },
+  "malignant_vs_benign.keras": {
+    "sha256": "afc008e4fa51ab77e19eb9d1c5bf2cc40a5fe2c1852e0df4fdf77d13e97f23d8",
+    "bytes": 135083178
+  },
+  "model_layers.py": {
+    "sha256": "c54835ca69a250abb45673351a58221484b523eedfd8fb71ec8efe80489eead0",
+    "bytes": 3039
+  },
+  "normal_vs_abnormal.keras": {
+    "sha256": "a2606903fb5c514d740245384d351fa33677b9d8098f7d7c74d9d7528cf6afcc",
+    "bytes": 136372881
+  },
+  "pipeline.py": {
+    "sha256": "dbdfa8aa318943ddce2d3c560bab443ad3d3172093ef81691f2a346b2d5ea530",
+    "bytes": 4751
+  },
+  "predict.py": {
+    "sha256": "f4752c739321685b67fc7acf9e93ab49817f594f37e5948f2942b372807b1fdf",
+    "bytes": 650
+  },
+  "preprocess.py": {
+    "sha256": "1e6b8adcdd7b956587a593120c1e066626f7785f13790944cc592cc8ab603454",
+    "bytes": 4305
+  },
+  "README.md": {
+    "sha256": "cd4a74b20c33eba61a33a40bc72780649f9d44752989bc31ece89a7d215182ab",
+    "bytes": 6185
+  },
+  "reports/assembly.json": {
+    "sha256": "45cc7627cdbe5571ff929feb38ae79198f3eba10e4115ddc271ffe7551ebe172",
+    "bytes": 1568
+  },
+  "reports/integrity.json": {
+    "sha256": "cd0ce5aabffce8e6dd5342d8eedc2d13d13695af8d58bd6b43d5ad91101b8df1",
+    "bytes": 672
+  },
+  "reports/package_verification.json": {
+    "sha256": "96b6d636289ba03fcf9e35bd4b47e318d7824a8aa3859fa2925942a5c7715bd8",
+    "bytes": 1390
+  },
+  "reports/source_v3_equivalence.json": {
+    "sha256": "78a4d3f392c30ff2dc0e1d9da6180a0178a444a5dbf022888f39ff494c20dbc7",
+    "bytes": 2520
+  },
+  "requirements.txt": {
+    "sha256": "9c3e722123f7847c6770c6316a40e2f2d13fdcae8e027ac321924f10933086b1",
+    "bytes": 113
+  },
+  "samples/benign_224.tif": {
+    "sha256": "56bd14091d3329dd881251f2597e9d4f6b9c9732b801861bc355d9c1ec0f9021",
+    "bytes": 35540
+  },
+  "samples/benign_512.tif": {
+    "sha256": "45e4a2f95db1f49c0f23fdaa84130d3953e3c74f72334e30fdc417dd239131bf",
+    "bytes": 197010
+  },
+  "samples/malignant_224.tif": {
+    "sha256": "77bde1a578d2bd09d42c8374b0fdf95cee9449afc8c81ee93611c546ca134cd2",
+    "bytes": 39312
+  },
+  "samples/malignant_512.tif": {
+    "sha256": "f272854fb940a0ba64996f417ee807b2b8ccc0b2db85bea77edb1ade392cb9b5",
+    "bytes": 212228
+  },
+  "samples/manifest.json": {
+    "sha256": "36ded6bf01748801385c96d4da1eab67c8fac38cd259188e0e0f83562b61d6e4",
+    "bytes": 9702
+  },
+  "samples/normal_224.tif": {
+    "sha256": "081ec03265a674c8fd5cef0c7b902fa97c2e311a724d7457c53682c795bff9c0",
+    "bytes": 35370
+  },
+  "samples/normal_512.tif": {
+    "sha256": "a409d4025608569452197004c0f2eb0039115b763c5d68777fdcf86fd209a6cc",
+    "bytes": 199140
+  },
+  "stage_models.py": {
+    "sha256": "e423b4aa7a953a8e18665a7aab7890e48b196744f6843d2446a7408ea68afc11",
+    "bytes": 2478
+  },
+  "verify_samples.py": {
+    "sha256": "8a6ee10b912224f0a3cdbc04d25a9c6097a9ebad8afb24ff78c1b2b3d03b2448",
+    "bytes": 2634
+  }
+}

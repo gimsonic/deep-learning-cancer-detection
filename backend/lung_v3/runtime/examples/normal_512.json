@@ -1,0 +1,30 @@
+{
+  "verdict": "NORMAL",
+  "stage1": "NORMAL",
+  "abnormal_score": 0.22619002402909713,
+  "normal_score": 0.7738099759709028,
+  "malignant_score": null,
+  "benign_score": null,
+  "candidates": [],
+  "input": {
+    "original_width": 512,
+    "original_height": 512,
+    "scale_x": 1.0,
+    "scale_y": 1.0,
+    "left": 0,
+    "top": 0,
+    "frames": 1,
+    "frame": 0,
+    "intensity_mode": "auto",
+    "preprocess_version": "ct-window-v1"
+  },
+  "model_version": "ct-tiff-v3-keras-conversion",
+  "review_required": true,
+  "meaning": "No finding crossed the threshold on this slice; patient cancer is not ruled out.",
+  "scope": "Converted V3 research pipeline; see equivalence report before deployment.",
+  "decision_thresholds": {
+    "abnormal_score": 0.4232578090881195,
+    "malignant_score": 0.23299649584217252
+  },
+  "score_note": "Validation-calibrated screening scores, not clinical cancer probabilities."
+}

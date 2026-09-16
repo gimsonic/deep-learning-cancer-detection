@@ -1,7 +1,7 @@
 const faqs = [
   {
-    q: "What kinds of images can the system analyse?",
-    a: "The platform is designed to work across multiple modalities including chest X-rays, brain MRI slices, mammograms, CT images, and histopathology tiles. The analysis page supports common image formats.",
+    q: "What kinds of images can the system analyze?",
+    a: "The platform is designed to work across multiple modalities including mammograms, chest CT images, dermoscopy (skin) scans, oral photographs, and histopathology slides.",
   },
   {
     q: "Is this a replacement for a doctor?",

@@ -10,7 +10,7 @@ export function HeroSection() {
         <div className="flex flex-col items-start gap-6">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
             <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
-            Deep learning diagnostics platform
+            Deep learning diagnostic platform
           </span>
 
           <h1 className="text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
@@ -18,7 +18,7 @@ export function HeroSection() {
           </h1>
 
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            CurieSense AI analyses radiology and pathology images with state-of-the-art
+            CurieSense AI analyzes radiology and pathology images with state-of-the-art
             neural networks to flag abnormal or cancerous regions, supporting clinicians
             with fast, consistent second opinions.
           </p>

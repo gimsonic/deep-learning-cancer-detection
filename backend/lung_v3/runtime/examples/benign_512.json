@@ -1,0 +1,43 @@
+{
+  "verdict": "BENIGN",
+  "stage1": "ABNORMAL",
+  "abnormal_score": 0.8913563841207482,
+  "normal_score": 0.10864361587925175,
+  "malignant_score": 0.004205120884358916,
+  "benign_score": 0.9957948791156411,
+  "candidates": [
+    {
+      "x": 368.0,
+      "y": 352.0,
+      "score": 0.5092147588729858,
+      "abnormal_raw": 0.6045324802398682,
+      "malignant_raw": 0.011362109566107392,
+      "malignant_score": 0.004205120884358916,
+      "original_xy": [
+        368.0,
+        352.0
+      ]
+    }
+  ],
+  "input": {
+    "original_width": 512,
+    "original_height": 512,
+    "scale_x": 1.0,
+    "scale_y": 1.0,
+    "left": 0,
+    "top": 0,
+    "frames": 1,
+    "frame": 0,
+    "intensity_mode": "auto",
+    "preprocess_version": "ct-window-v1"
+  },
+  "model_version": "ct-tiff-v3-keras-conversion",
+  "review_required": true,
+  "meaning": "The finding resembles benign-rated nodules.",
+  "scope": "Converted V3 research pipeline; see equivalence report before deployment.",
+  "decision_thresholds": {
+    "abnormal_score": 0.4232578090881195,
+    "malignant_score": 0.23299649584217252
+  },
+  "score_note": "Validation-calibrated screening scores, not clinical cancer probabilities."
+}

@@ -1,0 +1,17 @@
+{
+  "original_pt_files_checked": 22,
+  "original_pt_hashes_unchanged": true,
+  "six_source_keras_hashes_unchanged": true,
+  "two_package_model_hashes_match": true,
+  "preprocessing_functions_ast_identical": true,
+  "candidate_preprocessing_function_moved_without_change": true,
+  "candidate_selection_calibration_and_final_logic_ast_identical": true,
+  "configs_byte_identical": true,
+  "exactly_two_keras_files": true,
+  "exactly_one_preprocessing_file": true,
+  "pt_files_in_package": 0,
+  "existing_V3_KERAS_BACKEND_HANDOFF_present": false,
+  "existing_handoff_folders_modified": false,
+  "training_performed": false,
+  "reconversion_performed": false
+}

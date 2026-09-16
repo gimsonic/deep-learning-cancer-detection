@@ -50,7 +50,7 @@ def _build_prompt(
     
     cancer_names = {
         "breast": "Breast Cancer (Mammogram Analysis)",
-        "lung": "Lung Cancer (Chest X-ray Analysis)",
+        "lung": "Lung Cancer (Chest CT Analysis)",
         "skin": "Skin Cancer (Dermoscopy Analysis)",
         "oral": "Oral Cancer (Oral Cavity Image Analysis)",
     }
@@ -110,8 +110,7 @@ def _determine_risk_level(
     histo_label: Optional[str],
     histo_confidence: Optional[float],
 ) -> str:
-    """Determine the risk level based on prediction results."""
-    s1_normal = stage1_label.lower() == "normal"
+    s1_normal = stage1_label.lower() in ("normal", "clear", "negative")
     
     # If histopathology says malignant
     if histo_label and histo_label.lower() == "malignant":
@@ -163,7 +162,7 @@ def _generate_fallback(
     tissue = cancer_names.get(cancer_type, cancer_type)
     
     # Build summary
-    if stage1_label.lower() == "normal":
+    if stage1_label.lower() in ("normal", "clear", "negative"):
         summary = f"The screening model classified the {tissue} image as **normal** with a confidence of {stage1_confidence:.0%}. No suspicious abnormalities were detected by the deep learning model."
     elif stage2_label:
         summary = f"The screening model detected an **abnormality** in the {tissue} image (confidence: {stage1_confidence:.0%}). Further classification identified the finding as **{stage2_label.lower()}** with {stage2_confidence:.0%} confidence."

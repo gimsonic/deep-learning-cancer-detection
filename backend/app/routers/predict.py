@@ -133,6 +133,20 @@ async def predict_cancer(
             detail=f"Unsupported cancer type '{cancer_type}'. Choose from: {SUPPORTED_CANCER_TYPES}",
         )
 
+    # Lung V3 owns its TIFF validation and isolated model runtime.
+    # Other cancer routes retain their existing preprocessing and inference.
+    if cancer_type == "lung":
+        from starlette.concurrency import run_in_threadpool
+        from app.services.lung_v3 import predict as predict_v3, LungUnavailable
+        payload = await file.read(32 * 1024 * 1024 + 1)
+        try:
+            result = await run_in_threadpool(predict_v3, payload)
+            return PredictionResponse(**result)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except LungUnavailable as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+
     if not file.content_type or not file.content_type.startswith("image/"):
         raise HTTPException(
             status_code=400,
@@ -142,12 +156,6 @@ async def predict_cancer(
     try:
         cfg = CANCER_CONFIGS[cancer_type]
         file_bytes = await file.read()
-
-        # ── LUNG CANCER: use Vidmal's 47×47×5 CT nodule pipeline ──
-        if cancer_type == "lung":
-            image_array = preprocess_lung_image(file_bytes)
-            result = inference.predict_lung(image_array)
-            return PredictionResponse(**result)
 
         # ── BREAST CANCER: use new patch-based pipeline ──
         if cancer_type == "breast":

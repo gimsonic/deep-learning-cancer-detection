@@ -1,0 +1,33 @@
+{
+  "model_version": "ct-tiff-2026-09-v1",
+  "preprocess_version": "ct-window-v1",
+  "detector_checkpoints": [
+    "detector_seed123.pt",
+    "detector_seed42.pt"
+  ],
+  "classifier_checkpoints": [
+    "classifier_seed123.pt",
+    "classifier_seed42.pt"
+  ],
+  "max_candidates": 3,
+  "classifier_calibration": {
+    "slope": 1.1453283196896218,
+    "intercept": -0.6259554541073362
+  },
+  "classifier_threshold": 0.24610821135624347,
+  "detector_calibration": {
+    "slope": 2.489591266550954,
+    "intercept": 1.8504773312803755
+  },
+  "detector_raw_threshold": 0.2579224407672882,
+  "threshold_policy": "Validation only: maximize Stage 1 balanced accuracy subject to 100% definite-malignant slice sensitivity and >=85% all-nodule sensitivity; maximize end-to-end macro recall subject to >=90% malignant recall.",
+  "label_source": "LIDC radiologist consensus mean <=2 benign, >=4 malignant; indeterminate excluded from Stage 2.",
+  "checkpoint_sha256": {
+    "detector_seed123.pt": "e1f40d2084825ac3c4d2261d23da2682a3a847d8b1d9484f44d55e087df9137f",
+    "detector_seed42.pt": "c6a2a29c3d8860163fe2784fb831fb1c588013d2e7a3fb02a88bc163679ca505",
+    "classifier_seed123.pt": "4f55992b515302090e608bfaf5811b4ceb1f6cfc391c3fb4660aa6e3ce5cf7af",
+    "classifier_seed42.pt": "7b8687cabff68bf5a351aba074201e63cf518c82929c1818235df67672290298"
+  },
+  "split_sha256": "af8b30b4e9e59f52e95194df3552be6ddb1a04cc2763346604e999d06aeaccc0",
+  "operating_point_revision": "Initial 95%-all-nodule sensitivity setting had excessive false alarms; preserved in *_high_sensitivity.json. Revised before any test evaluation."
+}

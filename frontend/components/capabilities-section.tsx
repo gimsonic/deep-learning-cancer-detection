@@ -5,7 +5,7 @@ const capabilities = [
     icon: Layers,
     title: "Multi-cancer coverage",
     description:
-      "A single platform trained across multiple modalities - mammography, CT scans and lesion images",
+      "A single platform trained across multiple modalities — mammography, CT scans, and dermoscopy.",
   },
   {
     icon: Brain,
@@ -15,7 +15,7 @@ const capabilities = [
   },
   {
     icon: FileSearch,
-    title: "Region localisation",
+    title: "Region localization",
     description:
       "Heatmaps and bounding boxes highlight exactly where the model detects abnormal or suspicious tissue.",
   },
@@ -29,7 +29,7 @@ const capabilities = [
     icon: Microscope,
     title: "Confidence scoring",
     description:
-      "Every prediction is returned with a calibrated probability so clinicians can prioritise review.",
+      "Every prediction is returned with a calibrated probability so clinicians can prioritize review.",
   },
   {
     icon: Lock,

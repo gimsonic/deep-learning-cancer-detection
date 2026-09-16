@@ -7,8 +7,8 @@ import Navbar from "@/components/Navbar";
 const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api/backend";
 
 const CANCER_TYPES = [
-  { id: "breast", label: "Breast Cancer", description: "Mammogram", imageHint: "Upload a mammogram image", available: true, image: "/images/breast.png", icon: "🫀" },
-  { id: "lung", label: "Lung Cancer", description: "Chest X-ray", imageHint: "Upload a chest X-ray image", available: true, image: "/images/lung.png", icon: "🫁" },
+  { id: "breast", label: "Breast Cancer", description: "Mammogram", imageHint: "Upload a mammogram image", available: true, image: "/images/breast.png", icon: "🎗️" },
+  { id: "lung", label: "Lung Cancer", description: "Chest CT", imageHint: "Upload a chest CT scan image", available: true, image: "/images/lung.png", icon: "🫁" },
   { id: "skin", label: "Skin Cancer", description: "Dermoscopy", imageHint: "Upload a dermoscopy image", available: true, image: "/images/skin.png", icon: "🔬" },
   { id: "oral", label: "Oral Cancer", description: "Oral scan", imageHint: "Upload an oral scan image", available: true, image: "/images/oral.png", icon: "🦷" },
 ] as const;
@@ -163,11 +163,10 @@ function HistoStage3Card({
     : { bg: "bg-emerald-50", border: "border-emerald-200", text: "text-emerald-800", badge: "bg-emerald-100 text-emerald-700" };
 
   return (
-    <div className={`relative overflow-hidden rounded-2xl border p-5 shadow-lg h-full transition-all duration-700 ${
-      active
+    <div className={`relative overflow-hidden rounded-2xl border p-5 shadow-lg h-full transition-all duration-700 ${active
         ? `bg-gradient-to-br from-white to-violet-50/40 border-violet-200 shadow-violet-500/10 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`
         : 'bg-slate-50/60 border-slate-200 opacity-40'
-    }`}>
+      }`}>
       {active && <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full blur-3xl opacity-15 pointer-events-none bg-violet-400" />}
       <div className="flex items-start justify-between mb-3 relative z-10">
         <div>
@@ -208,7 +207,7 @@ function HistoStage3Card({
                   className="w-full rounded-xl bg-violet-600 hover:bg-violet-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs font-semibold py-2.5 transition-all duration-200 flex items-center justify-center gap-2"
                 >
                   {histoLoading ? (
-                    <><svg className="h-3.5 w-3.5 animate-spin" viewBox="0 0 24 24" fill="none"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>Analysing…</>
+                    <><svg className="h-3.5 w-3.5 animate-spin" viewBox="0 0 24 24" fill="none"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" /></svg>Analysing…</>
                   ) : (
                     <>🔬 Analyse Histopathology</>
                   )}
@@ -315,7 +314,7 @@ export default function DetectPage() {
     if (!result || !selectedType) return;
     setSynopsisOpen(true);
     if (synopsis || synopsisLoading) return;
-    
+
     setSynopsisLoading(true);
     fetch(`${BACKEND_URL}/predict/synopsis`, {
       method: "POST",
@@ -330,13 +329,13 @@ export default function DetectPage() {
     })
       .then((r) => r.ok ? r.json() : null)
       .then((data) => { if (data) setSynopsis(data); })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setSynopsisLoading(false));
   };
 
   const downloadReport = () => {
     if (!synopsis || !result) return;
-    
+
     const content = `CLINICAL SYNOPSIS REPORT
 ========================
 Date: ${new Date().toLocaleDateString()}
@@ -369,7 +368,8 @@ This report is for decision-support use only and is not a replacement for clinic
   const reset = () => { setFile(null); setPreview(null); setResult(null); setError(null); setHistoFile(null); setHistoPreview(null); setHistoResult(null); setSynopsis(null); setSynopsisOpen(false); };
 
   const cfg = CANCER_TYPES.find((t) => t.id === selectedType);
-  const stage1Normal = result && result.stage1_label.toLowerCase().trim() === "normal";
+  const stage1Label = result ? result.stage1_label.toLowerCase().trim() : "";
+  const stage1Normal = stage1Label === "normal" || stage1Label === "clear" || stage1Label === "negative";
 
   const step = !selectedType ? 0 : !file ? 1 : !result ? 2 : 3;
 
@@ -431,61 +431,61 @@ This report is for decision-support use only and is not a replacement for clinic
 
             {/* Step 2: Upload */}
             <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden animate-fadeIn">
-                <div className="flex items-center gap-2.5 border-b border-slate-100 px-5 py-4">
-                  <span className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-white transition-colors ${file ? "bg-teal-600" : "bg-slate-400"}`}>2</span>
-                  <h2 className="text-sm font-semibold text-slate-900">Upload Scan</h2>
-                </div>
-                <div className="p-4">
-                  <p className="mb-3 text-xs text-slate-500 flex items-center gap-1.5">
-                    <svg className="h-3.5 w-3.5 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                    {cfg?.imageHint || "Upload an image of the suspected region"}
-                  </p>
-                  {!preview ? (
-                    <div
-                      onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
-                      onDragLeave={() => setIsDragging(false)}
-                      onDrop={onDrop}
-                      onClick={() => inputRef.current?.click()}
-                      className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed py-10 text-center transition-all duration-300 ${isDragging ? "border-teal-500 bg-teal-50" : "border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-slate-100/60"}`}
-                    >
-                      <div className={`flex h-11 w-11 items-center justify-center rounded-xl transition-all ${isDragging ? "bg-teal-100 text-teal-600" : "bg-white border border-slate-200 text-slate-400 shadow-sm"}`}>
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                        </svg>
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-slate-700">Drop image here</p>
-                        <p className="text-xs text-slate-400 mt-0.5">or <span className="text-teal-600 underline">browse files</span></p>
-                      </div>
-                      <p className="text-[10px] text-slate-400">JPEG, PNG, WEBP supported</p>
-                    </div>
-                  ) : (
-                    <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
-                      <div className="w-full h-48 flex items-center justify-center p-4">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={preview}
-                          alt="Image preview not available"
-                          className="max-w-full max-h-full object-contain text-sm text-slate-400 text-center"
-                        />
-                      </div>
-                      <div className="flex items-center justify-between border-t border-slate-200 bg-white px-4 py-3">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-emerald-100">
-                            <svg className="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
-                          </div>
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-slate-800">{file?.name}</p>
-                            <p className="text-[11px] text-slate-500 font-medium">{file ? `${(file.size / 1024).toFixed(0)} KB` : ""}</p>
-                          </div>
-                        </div>
-                        <button onClick={(e) => { e.stopPropagation(); reset(); }} className="text-xs font-semibold text-slate-500 hover:text-red-600 transition-colors ml-3 flex-shrink-0">Remove</button>
-                      </div>
-                    </div>
-                  )}
-                  <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={(e: ChangeEvent<HTMLInputElement>) => { const f = e.target.files?.[0]; if (f) handleFile(f); e.target.value = ""; }} />
-                </div>
+              <div className="flex items-center gap-2.5 border-b border-slate-100 px-5 py-4">
+                <span className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-white transition-colors ${file ? "bg-teal-600" : "bg-slate-400"}`}>2</span>
+                <h2 className="text-sm font-semibold text-slate-900">Upload Scan</h2>
               </div>
+              <div className="p-4">
+                <p className="mb-3 text-xs text-slate-500 flex items-center gap-1.5">
+                  <svg className="h-3.5 w-3.5 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  {cfg?.imageHint || "Upload an image of the suspected region"}
+                </p>
+                {!preview ? (
+                  <div
+                    onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                    onDragLeave={() => setIsDragging(false)}
+                    onDrop={onDrop}
+                    onClick={() => inputRef.current?.click()}
+                    className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed py-10 text-center transition-all duration-300 ${isDragging ? "border-teal-500 bg-teal-50" : "border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-slate-100/60"}`}
+                  >
+                    <div className={`flex h-11 w-11 items-center justify-center rounded-xl transition-all ${isDragging ? "bg-teal-100 text-teal-600" : "bg-white border border-slate-200 text-slate-400 shadow-sm"}`}>
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-slate-700">Drop image here</p>
+                      <p className="text-xs text-slate-400 mt-0.5">or <span className="text-teal-600 underline">browse files</span></p>
+                    </div>
+                    <p className="text-[10px] text-slate-400">TIFF, JPEG, PNG supported</p>
+                  </div>
+                ) : (
+                  <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                    <div className="w-full h-48 flex items-center justify-center p-4">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={preview}
+                        alt="Image preview not available"
+                        className="max-w-full max-h-full object-contain text-sm text-slate-400 text-center"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between border-t border-slate-200 bg-white px-4 py-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-emerald-100">
+                          <svg className="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
+                        </div>
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium text-slate-800">{file?.name}</p>
+                          <p className="text-[11px] text-slate-500 font-medium">{file ? `${(file.size / 1024).toFixed(0)} KB` : ""}</p>
+                        </div>
+                      </div>
+                      <button onClick={(e) => { e.stopPropagation(); reset(); }} className="text-xs font-semibold text-slate-500 hover:text-red-600 transition-colors ml-3 flex-shrink-0">Remove</button>
+                    </div>
+                  </div>
+                )}
+                <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={(e: ChangeEvent<HTMLInputElement>) => { const f = e.target.files?.[0]; if (f) handleFile(f); e.target.value = ""; }} />
+              </div>
+            </div>
             {/* Analyse button */}
             {file && selectedType && !result && (
               <div className="space-y-3 animate-fadeIn">
@@ -599,7 +599,7 @@ This report is for decision-support use only and is not a replacement for clinic
                           </svg>
                         </div>
                       </FadeIn>
-                      
+
                       {/* STAGE 2 */}
                       <ResultCard
                         stage="Classification" stageNum={2} label={result.stage2_label}
@@ -658,145 +658,151 @@ This report is for decision-support use only and is not a replacement for clinic
                       </div>
                       <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                         <img src={`data:image/jpeg;base64,${result.annotated_image}`} alt="Heatmap Overlay" className="w-full max-h-[500px] object-contain" />
-                        <div className="absolute top-3 right-3 flex flex-col gap-1.5 rounded-xl bg-white/95 p-3 text-[10px] font-medium text-slate-700 border border-slate-200 shadow-sm backdrop-blur-sm">
-                          <p className="text-[9px] uppercase tracking-wider text-slate-500 font-bold pb-1 border-b border-slate-100 mb-0.5">Suspicion Level</p>
-                          {[["bg-red-600", "Very High"], ["bg-orange-500", "High"], ["bg-yellow-400", "Moderate"], ["bg-green-500", "Low"], ["bg-blue-600", "Normal"]].map(([c, l]) => (
-                            <div key={l} className="flex items-center gap-2"><div className={`w-3 h-3 rounded-sm ${c}`}></div><span>{l}</span></div>
-                          ))}
-                        </div>
+                        {selectedType === "breast" && (
+                          <div className="absolute top-3 right-3 flex flex-col gap-1.5 rounded-xl bg-white/95 p-3 text-[10px] font-medium text-slate-700 border border-slate-200 shadow-sm backdrop-blur-sm">
+                            <p className="text-[9px] uppercase tracking-wider text-slate-500 font-bold pb-1 border-b border-slate-100 mb-0.5">Suspicion Level</p>
+                            {[["bg-red-600", "Very High"], ["bg-orange-500", "High"], ["bg-yellow-400", "Moderate"], ["bg-green-500", "Low"], ["bg-blue-600", "Normal"]].map(([c, l]) => (
+                              <div key={l} className="flex items-center gap-2"><div className={`w-3 h-3 rounded-sm ${c}`}></div><span>{l}</span></div>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
                   </FadeIn>
                 )}
 
 
-                {/* Clinical Synopsis Card */}
-                {!synopsisOpen && (
-                  <button 
-                    onClick={generateSynopsis}
-                    className="group w-full flex items-center justify-between rounded-2xl border border-indigo-200 bg-indigo-50/50 p-5 transition-all duration-300 shadow-sm hover:shadow-md hover:bg-indigo-50 hover:border-indigo-200 animate-fadeIn"
-                  >
-                    <div className="text-left">
-                      <span className="block text-sm font-bold tracking-wide text-indigo-900 transition-colors">Generate Clinical Synopsis</span>
-                      <span className="block text-[11px] text-indigo-500/80 font-medium mt-0.5">Comprehensive diagnostic breakdown & recommendations</span>
-                    </div>
-                    
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-indigo-500 group-hover:bg-indigo-200 group-hover:text-indigo-600 transition-all duration-300 transform group-hover:translate-x-1 shadow-sm">
-                      <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                    </div>
-                  </button>
-                )}
-
-                {synopsisOpen && synopsisLoading && !synopsis && (
-                  <div className="rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50/50 to-white p-6 shadow-sm relative overflow-hidden animate-fadeIn">
-                    <div className="absolute top-0 left-0 w-1 h-full bg-indigo-300 animate-pulse"></div>
-                    <div className="flex items-center gap-3 mb-4">
-                      <svg className="h-5 w-5 text-indigo-500 animate-spin" viewBox="0 0 24 24" fill="none"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>
-                      <h3 className="text-sm font-bold text-indigo-900">Generating Clinical Synopsis...</h3>
-                    </div>
-                    <div className="space-y-3">
-                      <div className="h-2 bg-indigo-100/50 rounded animate-pulse w-3/4"></div>
-                      <div className="h-2 bg-indigo-100/50 rounded animate-pulse w-full"></div>
-                      <div className="h-2 bg-indigo-100/50 rounded animate-pulse w-5/6"></div>
-                    </div>
-                  </div>
-                )}
-
-                {synopsisOpen && synopsis && (
-                  <FadeIn delay={200}>
-                    <div className="rounded-2xl border border-indigo-100 bg-white shadow-md relative overflow-hidden group">
-                      <div className="absolute top-0 left-0 w-1.5 h-full bg-indigo-300"></div>
-                      
-                      {/* Header */}
-                      <div className="bg-gradient-to-r from-indigo-50/80 to-white px-6 py-4 border-b border-indigo-50 flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <div>
-                            <h3 className="text-base font-bold text-slate-800">Clinical Synopsis</h3>
-                            <p className="text-[11px] font-medium text-indigo-700">Diagnostic Decision Support</p>
-                          </div>
+                {/* Clinical Synopsis Card - Only show if abnormal */}
+                {!stage1Normal && (
+                  <>
+                    {!synopsisOpen && (
+                      <button
+                        onClick={generateSynopsis}
+                        className="group w-full flex items-center justify-between rounded-2xl border border-indigo-200 bg-indigo-50/50 p-5 transition-all duration-300 shadow-sm hover:shadow-md hover:bg-indigo-50 hover:border-indigo-200 animate-fadeIn"
+                      >
+                        <div className="text-left">
+                          <span className="block text-sm font-bold tracking-wide text-indigo-900 transition-colors">Generate Clinical Synopsis</span>
+                          <span className="block text-[11px] text-indigo-500/80 font-medium mt-0.5">Comprehensive diagnostic breakdown & recommendations</span>
                         </div>
-                        <div className="flex items-center gap-3">
-                          <button
-                            onClick={downloadReport}
-                            className="flex items-center justify-center h-8 w-8 rounded-full bg-white border border-indigo-100 text-indigo-500 hover:bg-indigo-50 hover:text-indigo-700 transition-colors shadow-sm group/btn"
-                            title="Download Report"
-                          >
-                            <svg className="w-4 h-4 group-hover/btn:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                            </svg>
-                          </button>
+
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-indigo-500 group-hover:bg-indigo-200 group-hover:text-indigo-600 transition-all duration-300 transform group-hover:translate-x-1 shadow-sm">
+                          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                        </div>
+                      </button>
+                    )}
+
+                    {synopsisOpen && synopsisLoading && !synopsis && (
+                      <div className="rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50/50 to-white p-6 shadow-sm relative overflow-hidden animate-fadeIn">
+                        <div className="absolute top-0 left-0 w-1 h-full bg-indigo-300 animate-pulse"></div>
+                        <div className="flex items-center gap-3 mb-4">
+                          <svg className="h-5 w-5 text-indigo-500 animate-spin" viewBox="0 0 24 24" fill="none"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" /></svg>
+                          <h3 className="text-sm font-bold text-indigo-900">Generating Clinical Synopsis...</h3>
+                        </div>
+                        <div className="space-y-3">
+                          <div className="h-2 bg-indigo-100/50 rounded animate-pulse w-3/4"></div>
+                          <div className="h-2 bg-indigo-100/50 rounded animate-pulse w-full"></div>
+                          <div className="h-2 bg-indigo-100/50 rounded animate-pulse w-5/6"></div>
                         </div>
                       </div>
+                    )}
 
-                      {/* Content */}
-                      <div className="p-7">
-                        <div className="space-y-1">
-                          {(() => {
-                            let currentSection = "";
-                            return synopsis.synopsis.split("\n").map((line, i) => {
-                              if (line.startsWith("**") && line.endsWith("**")) {
-                                currentSection = line.replace(/\*\*/g, "").toLowerCase();
-                                
-                                let icon = null;
-                                let colorClass = "text-indigo-900 border-indigo-50/50";
-                                const headerText = line.replace(/\*\*/g, "");
-                                
-                                let formattedHeader = <>{headerText}</>;
-                                
-                                if (currentSection.includes("next steps")) {
-                                  icon = <svg className="w-4 h-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>;
-                                } else if (currentSection.includes("lifestyle") || currentSection.includes("preventive")) {
-                                  icon = <svg className="w-4 h-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>;
-                                } else if (currentSection.includes("note") || currentSection.includes("important")) {
-                                  icon = <svg className="w-4 h-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>;
-                                }
-                                
-                                if (currentSection.includes("risk")) {
-                                  icon = <span className="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>;
-                                  const parts = headerText.split(/:\s*/);
-                                  if (parts.length > 1) {
-                                    const riskLevel = parts[1];
-                                    let riskColor = "text-slate-600";
-                                    if (riskLevel.toLowerCase().includes("critical")) riskColor = "text-red-600";
-                                    else if (riskLevel.toLowerCase().includes("high")) riskColor = "text-orange-600";
-                                    else if (riskLevel.toLowerCase().includes("moderate")) riskColor = "text-amber-600";
-                                    else if (riskLevel.toLowerCase().includes("low") || riskLevel.toLowerCase().includes("normal")) riskColor = "text-emerald-600";
-                                    
-                                    formattedHeader = (
-                                      <>
-                                        {parts[0]}: <span className={riskColor}>{parts[1]}</span>
-                                      </>
+                    {synopsisOpen && synopsis && (
+                      <FadeIn delay={200}>
+                        <div className="rounded-2xl border border-indigo-100 bg-white shadow-md relative overflow-hidden group">
+                          <div className="absolute top-0 left-0 w-1.5 h-full bg-indigo-300"></div>
+
+                          {/* Header */}
+                          <div className="bg-gradient-to-r from-indigo-50/80 to-white px-6 py-4 border-b border-indigo-50 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                              <div>
+                                <h3 className="text-base font-bold text-slate-800">Clinical Synopsis</h3>
+                                <p className="text-[11px] font-medium text-indigo-700">Diagnostic Decision Support</p>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <button
+                                onClick={downloadReport}
+                                className="flex items-center justify-center h-8 w-8 rounded-full bg-white border border-indigo-100 text-indigo-500 hover:bg-indigo-50 hover:text-indigo-700 transition-colors shadow-sm group/btn"
+                                title="Download Report"
+                              >
+                                <svg className="w-4 h-4 group-hover/btn:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                </svg>
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Content */}
+                          <div className="p-7">
+                            <div className="space-y-1">
+                              {(() => {
+                                let currentSection = "";
+                                return synopsis.synopsis.split("\n").map((line, i) => {
+                                  if (line.startsWith("**") && line.endsWith("**")) {
+                                    currentSection = line.replace(/\*\*/g, "").toLowerCase();
+
+                                    let icon = null;
+                                    let colorClass = "text-indigo-900 border-indigo-50/50";
+                                    const headerText = line.replace(/\*\*/g, "");
+
+                                    let formattedHeader = <>{headerText}</>;
+
+                                    if (currentSection.includes("next steps")) {
+                                      icon = <svg className="w-4 h-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>;
+                                    } else if (currentSection.includes("lifestyle") || currentSection.includes("preventive")) {
+                                      icon = <svg className="w-4 h-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>;
+                                    } else if (currentSection.includes("note") || currentSection.includes("important")) {
+                                      icon = <svg className="w-4 h-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>;
+                                    }
+
+                                    if (currentSection.includes("risk")) {
+                                      icon = <span className="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>;
+                                      const parts = headerText.split(/:\s*/);
+                                      if (parts.length > 1) {
+                                        const riskLevel = parts[1];
+                                        let riskColor = "text-slate-600";
+                                        if (riskLevel.toLowerCase().includes("critical")) riskColor = "text-red-600";
+                                        else if (riskLevel.toLowerCase().includes("high")) riskColor = "text-orange-600";
+                                        else if (riskLevel.toLowerCase().includes("moderate")) riskColor = "text-amber-600";
+                                        else if (riskLevel.toLowerCase().includes("low") || riskLevel.toLowerCase().includes("normal")) riskColor = "text-emerald-600";
+
+                                        formattedHeader = (
+                                          <>
+                                            {parts[0]}: <span className={riskColor}>{parts[1]}</span>
+                                          </>
+                                        );
+                                      }
+                                    }
+
+                                    return <h4 key={i} className={`text-sm font-bold mt-6 mb-3 pb-1.5 border-b flex items-center gap-2 ${colorClass}`}>
+                                      {icon}
+                                      {formattedHeader}
+                                    </h4>;
+                                  }
+
+                                  if (line.startsWith("•") || line.startsWith("- ")) {
+                                    const text = line.replace(/^[•\-]\s*/, "");
+                                    const bulletIcon = <svg className="w-4 h-4 text-indigo-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>;
+
+                                    return (
+                                      <div key={i} className="flex items-start gap-2.5 py-0.5">
+                                        {bulletIcon}
+                                        <p className="text-[13px] text-slate-600 leading-relaxed m-0" dangerouslySetInnerHTML={{ __html: text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") }} />
+                                      </div>
                                     );
                                   }
-                                }
 
-                                return <h4 key={i} className={`text-sm font-bold mt-6 mb-3 pb-1.5 border-b flex items-center gap-2 ${colorClass}`}>
-                                  {icon}
-                                  {formattedHeader}
-                                </h4>;
-                              }
-                              
-                              if (line.startsWith("•") || line.startsWith("- ")) {
-                                const text = line.replace(/^[•\-]\s*/, "");
-                                const bulletIcon = <svg className="w-4 h-4 text-indigo-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>;
-                                
-                                return (
-                                  <div key={i} className="flex items-start gap-2.5 py-0.5">
-                                    {bulletIcon}
-                                    <p className="text-[13px] text-slate-600 leading-relaxed m-0" dangerouslySetInnerHTML={{ __html: text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") }} />
-                                  </div>
-                                );
-                              }
-                              
-                              if (line.trim() === "") return null;
-                              
-                              return <p key={i} className="text-[13px] text-slate-600 leading-relaxed mt-2" dangerouslySetInnerHTML={{ __html: line.replace(/\*\*(.*?)\*\*/g, "<strong class='font-semibold text-slate-900'>$1</strong>") }} />;
-                            });
-                          })()}
+                                  if (line.trim() === "") return null;
+
+                                  return <p key={i} className="text-[13px] text-slate-600 leading-relaxed mt-2" dangerouslySetInnerHTML={{ __html: line.replace(/\*\*(.*?)\*\*/g, "<strong class='font-semibold text-slate-900'>$1</strong>") }} />;
+                                });
+                              })()}
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </div>
-                  </FadeIn>
+                      </FadeIn>
+                    )}
+                  </>
                 )}
 
                 {/* Disclaimer + reset */}

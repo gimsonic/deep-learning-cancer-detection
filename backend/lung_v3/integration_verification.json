@@ -1,0 +1,17 @@
+{
+  "test_data_accessed": false,
+  "training_performed": false,
+  "passed": true,
+  "upload_checks": 106,
+  "invalid_lung_400": true,
+  "missing_lung_runtime_503": true,
+  "non_lung_endpoint_ast_unchanged": true,
+  "non_lung_inference_functions_unchanged": true,
+  "skin_oral_dispatch_checks_passed": true,
+  "other_actual_model_weights_unavailable": true,
+  "changed_existing_files": [
+    "backend/app/routers/predict.py",
+    "backend/app/services/inference.py"
+  ],
+  "frontend_and_all_other_original_files_unchanged": true
+}

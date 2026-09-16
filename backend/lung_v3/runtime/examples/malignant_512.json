@@ -1,0 +1,43 @@
+{
+  "verdict": "MALIGNANT",
+  "stage1": "ABNORMAL",
+  "abnormal_score": 0.9054254807747215,
+  "normal_score": 0.09457451922527849,
+  "malignant_score": 0.8336189505764428,
+  "benign_score": 0.16638104942355725,
+  "candidates": [
+    {
+      "x": 437.3333333333333,
+      "y": 266.6666666666667,
+      "score": 0.5999139547348022,
+      "abnormal_raw": 0.6234019994735718,
+      "malignant_raw": 0.8722068667411804,
+      "malignant_score": 0.8336189505764428,
+      "original_xy": [
+        437.3333333333333,
+        266.6666666666667
+      ]
+    }
+  ],
+  "input": {
+    "original_width": 512,
+    "original_height": 512,
+    "scale_x": 1.0,
+    "scale_y": 1.0,
+    "left": 0,
+    "top": 0,
+    "frames": 1,
+    "frame": 0,
+    "intensity_mode": "auto",
+    "preprocess_version": "ct-window-v1"
+  },
+  "model_version": "ct-tiff-v3-keras-conversion",
+  "review_required": true,
+  "meaning": "The finding resembles malignant-rated nodules; this is not a confirmed diagnosis.",
+  "scope": "Converted V3 research pipeline; see equivalence report before deployment.",
+  "decision_thresholds": {
+    "abnormal_score": 0.4232578090881195,
+    "malignant_score": 0.23299649584217252
+  },
+  "score_note": "Validation-calibrated screening scores, not clinical cancer probabilities."
+}

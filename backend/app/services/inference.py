@@ -113,6 +113,9 @@ def load_models() -> None:
     try:
         # Iterate through each cancer type and stage defined in the config, attempt to load the model, and store it in the registry
         for cancer_type, cfg in CANCER_CONFIGS.items():
+            if cancer_type == "lung":
+                # Final V3 loads lazily in its own environment via services/lung_v3.py.
+                continue
             # Initialize the registry entry for this cancer type as an empty dict
             _registry[cancer_type] = {}
 

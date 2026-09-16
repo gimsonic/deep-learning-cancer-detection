@@ -1,0 +1,44 @@
+{
+  "version": "separate-grayscale-context-v3-fp32",
+  "models": [
+    "center_123.pt"
+  ],
+  "new_weight": 0.25,
+  "gate": "balanced",
+  "qualified": true,
+  "macro_ovr_auc": 0.924417370594299,
+  "rank": [
+    0.8155893536121673,
+    0.9649122807017544,
+    0.7614295059206749,
+    0.8315217391304348
+  ],
+  "abnormal_threshold": 0.30554403364658356,
+  "malignant_threshold": 0.35244508972391486,
+  "checkpoint_sha256": {
+    "center_123.pt": "24ac615e449aa38431140d276ae70f4888d5ae2d99d57a9de73b583683e27309"
+  },
+  "base_pipeline_sha256": "e2491d71c8a6326a121756a6ed42cee34fe48fdea90d0c60f9dc4292ec560be7",
+  "verifier_sha256": "dfc76e0644f64059800bb42d455ec1976e553bbf5eeaaa1b77a928e7d6b55180",
+  "promoted": false,
+  "scope": "Validation-only development; no independent improvement established.",
+  "balanced_detector_sha256": "3200be70e1f02c7333949065179a259bd52d50847516ec42c9b59c3f5ae50cc2",
+  "detector_calibration": {
+    "slope": 1.9383679263711073,
+    "intercept": 1.2820537380416936
+  },
+  "classifier_calibration": {
+    "slope": 1.1083628067988192,
+    "intercept": -0.5172411543233113
+  },
+  "class_mapping": {
+    "stage1": {
+      "0": "NORMAL",
+      "1": "ABNORMAL"
+    },
+    "stage2": {
+      "0": "BENIGN",
+      "1": "MALIGNANT"
+    }
+  }
+}

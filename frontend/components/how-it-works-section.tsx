@@ -7,14 +7,14 @@ const steps = [
     step: "",
     title: "Upload a scan",
     description:
-      "Drag and drop a medical image -  mammogram, CT slice or pathology tile.",
+      "Drag and drop a medical image — mammogram, CT slice, or pathology tile.",
   },
   {
     icon: Cpu,
     step: "",
-    title: "AI analyses",
+    title: "AI Analysis",
     description:
-      "The deep learning model processes the image and localises abnormal or cancerous regions.",
+      "The deep learning model processes the image and localizes abnormal or cancerous regions.",
   },
   {
     icon: ClipboardCheck,
