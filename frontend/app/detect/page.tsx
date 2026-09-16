@@ -164,8 +164,8 @@ function HistoStage3Card({
 
   return (
     <div className={`relative overflow-hidden rounded-2xl border p-5 shadow-lg h-full transition-all duration-700 ${active
-        ? `bg-gradient-to-br from-white to-violet-50/40 border-violet-200 shadow-violet-500/10 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`
-        : 'bg-slate-50/60 border-slate-200 opacity-40'
+      ? `bg-gradient-to-br from-white to-violet-50/40 border-violet-200 shadow-violet-500/10 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`
+      : 'bg-slate-50/60 border-slate-200 opacity-40'
       }`}>
       {active && <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full blur-3xl opacity-15 pointer-events-none bg-violet-400" />}
       <div className="flex items-start justify-between mb-3 relative z-10">
@@ -499,26 +499,7 @@ This report is for decision-support use only and is not a replacement for clinic
                   </svg>
                   Run Analysis
                 </button>
-                {selectedType === "breast" && (
-                  <button
-                    onClick={async () => {
-                      if (!file || !selectedType) return;
-                      setLoading(true);
-                      const form = new FormData();
-                      form.append("cancer_type", selectedType);
-                      form.append("file", file);
-                      try {
-                        const res = await fetch(`${BACKEND_URL}/predict/preview`, { method: "POST", body: form });
-                        const data = await res.json();
-                        alert(`Preprocessing:\nOriginal: ${data.original_size}\nCropped: ${data.cropped_size}\nTotal windows: ${data.total_windows}\nRemoved: ${data.removed_count}\nValid patches: ${data.valid_patches}`);
-                        if (data.grid_image) { const w = window.open(); if (w) w.document.write(`<img src="data:image/png;base64,${data.grid_image}" style="max-width:100%"/>`); }
-                      } catch (e) { alert("Preview failed: " + e); } finally { setLoading(false); }
-                    }}
-                    className="w-full rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-medium text-slate-600 transition-all hover:bg-slate-50 hover:border-slate-300"
-                  >
-                    🔍 Preview Preprocessing (Debug)
-                  </button>
-                )}
+
               </div>
             )}
 
