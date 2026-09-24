@@ -26,7 +26,7 @@ function GithubIcon({ className }: { className?: string }) {
 const TEAM = [
   {
     name: "W.A.G. Menaka",
-    title: "Full-Stack Engineer &\nBreast Cancer AI Researcher",
+    title: "Full-Stack Developer &\nBreast Cancer AI Researcher",
     photo: "/team/menaka.jpg",
     initials: "GM",
     gradient: "from-blue-400 to-cyan-500",
