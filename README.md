@@ -1,4 +1,9 @@
-<h1 align="center">CurieSense AI</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset=".github/curiesense-header.png">
+    <img src=".github/curiesense-header-dark.png" alt="CurieSense AI — Cancer Detection System" width="100%">
+  </picture>
+</p>
 
 <p align="center">
   Deep learning for breast, lung, skin and oral cancer image analysis
