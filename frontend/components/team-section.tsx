@@ -26,19 +26,19 @@ function GithubIcon({ className }: { className?: string }) {
 const TEAM = [
   {
     name: "W.A.G. Menaka",
-    title: "Full-Stack Developer &\nBreast Cancer AI Researcher",
+    title: "Full-Stack & ML Developer\nBreast Cancer",
     photo: "/team/menaka.jpg",
     initials: "GM",
     gradient: "from-blue-400 to-cyan-500",
     ring: "ring-blue-200",
     isLead: true,
-    linkedin: "https://www.linkedin.com/in/gimhana-menake-586752282/",  // ← add your LinkedIn username
-    github: "https://github.com/gimsonic/",          // ← add your GitHub username
-    email: "menakaw-cs22017@stu.kln.ac.lk",             // ← add your email
+    linkedin: "https://www.linkedin.com/in/gimhana-menake-586752282/",
+    github: "https://github.com/gimsonic/",
+    email: "menakaw-cs22017@stu.kln.ac.lk",
   },
   {
     name: "J.V. Senanayake",
-    title: "Lung Cancer AI Researcher",
+    title: "ML Developer - Lung Cancer",
     photo: "/team/senanayake.jpeg",
     initials: "JS",
     gradient: "from-blue-400 to-cyan-500",
@@ -50,7 +50,7 @@ const TEAM = [
   },
   {
     name: "D.T. Kularathne",
-    title: "Skin Cancer AI Researcher",
+    title: "ML Developer - Skin Cancer",
     photo: "/team/kularathne.jpeg",
     initials: "DK",
     gradient: "from-blue-400 to-cyan-500",
@@ -62,7 +62,7 @@ const TEAM = [
   },
   {
     name: "G.S.M. Gallaba",
-    title: "Oral Cancer AI Researcher",
+    title: "ML Developer - Oral Cancer",
     photo: "/team/gallaba.jpeg",
     initials: "GG",
     gradient: "from-blue-400 to-cyan-500",
@@ -74,7 +74,7 @@ const TEAM = [
   },
   {
     name: "H.C.P. Kanishka",
-    title: "Oral Cancer AI Researcher",
+    title: "ML Developer - Oral Cancer",
     photo: "/team/kanishka.jpeg",
     initials: "HK",
     gradient: "from-blue-400 to-cyan-500",
