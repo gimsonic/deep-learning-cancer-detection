@@ -1,14 +1,29 @@
-![CurieSense AI — Deep learning for medical imaging](.github/curiesense.svg)
+<h1 align="center">CurieSense AI</h1>
 
-**CurieSense AI** brings four medical imaging workflows into one web application. Users select an image type, upload a sample and inspect the model’s predictions at each stage. Mammograms and lung CT slices also include visual overlays.
+<p align="center">
+  Deep learning for breast, lung, skin and oral cancer image analysis
+</p>
 
-This second-year project was built by five students at the **University of Kelaniya, Faculty of Computing and Technology**. [Gimhana Menake](https://github.com/gimsonic) led the project, developed the full-stack application and breast imaging pipeline, and integrated the team’s models.
+<p align="center">
+  <a href="https://www.curiesense.tech/">Project website</a> &nbsp;·&nbsp;
+  <a href="#imaging-pipelines">Pipelines</a> &nbsp;·&nbsp;
+  <a href="#lung-model-evaluation">Evaluation</a> &nbsp;·&nbsp;
+  <a href="#team">Team</a> &nbsp;·&nbsp;
+  <a href="#run-locally">Setup</a>
+</p>
 
-[Explore the pipelines](#imaging-pipelines) · [Run locally](#run-locally) · [Meet the team](#team)
+We built CurieSense AI as a second-year group project at the **University of Kelaniya**. Our team developed models for different types of medical images, each with its own preprocessing steps and input requirements.
+
+The [Next.js interface](frontend/app/detect/page.tsx) sends each image to a [FastAPI endpoint](backend/app/routers/predict.py) that selects the appropriate pipeline. The interface displays each stage’s prediction alongside a heatmap for mammograms or candidate markers for lung CT slices.
+
+*CurieSense AI is a research prototype. It has not been validated for clinical diagnosis.*
+
+<details>
+<summary>View the analysis interface</summary>
 
 ![CurieSense analysis workspace showing the four imaging options and upload controls](.github/analysis.png)
 
-> **Research prototype.** Use de-identified sample images only. The scores describe model outputs and have not been validated for clinical diagnosis.
+</details>
 
 ## Imaging pipelines
 
@@ -19,7 +34,7 @@ This second-year project was built by five students at the **University of Kelan
 | Skin | Dermoscopy image | Uses EfficientNetB3 models to screen for abnormalities and classify flagged images. |
 | Oral | Oral photograph, optional tissue image | Screens the photograph with MobileNetV2, classifies flagged images with EfficientNetB0 and accepts a separate histopathology image for tissue analysis. |
 
-### How a mammogram becomes a heatmap
+### Mammogram analysis
 
 A full mammogram can contain small regions of interest. Resizing the entire image to a single 224 × 224 model input would discard detail. The breast pipeline instead keeps track of each patch’s position.
 
@@ -27,9 +42,35 @@ A full mammogram can contain small regions of interest. Resizing the entire imag
 2. [Inference](backend/app/services/inference.py) averages the five most suspicious first-stage scores, or all scores if fewer than five patches remain. When the image is flagged, the second model classifies the suspicious patches.
 3. [Visualization](backend/app/routers/predict.py) averages overlapping first-stage scores and blends them with the mammogram. The overlay shows which patches scored highly for abnormality. It does not trace lesion boundaries.
 
+## Lung model evaluation
+
+On the same 526 validation slices, the lung model correctly classified five more malignant slices at 512 × 512 than at 224 × 224. It also classified 23 normal slices as malignant, up from 12 at the smaller size.
+
+| Input size | Three-class accuracy | Malignant recall |
+| --- | ---: | ---: |
+| 224 × 224 | 82.51% | 50/57 (87.72%) |
+| 512 × 512 | 81.56% | 55/57 (96.49%) |
+
+The [source model evaluation](backend/lung_v3/runtime/reports/source_v3_equivalence.json) includes both confusion matrices. A separate [six-sample check](backend/lung_v3/runtime/verify_samples.py) tests whether the packaged Keras models reproduce saved predictions. This repository does not include equivalent validation reports for breast, skin or oral imaging.
+
+## Team
+
+**Faculty of Computing and Technology, University of Kelaniya** · 2025–2026
+
+**Project lead and platform engineering**
+
+[W.A.G. Menaka](https://github.com/gimsonic) designed the system architecture, built the frontend and backend, integrated the team’s models, and managed deployment and hosting.
+
+| Model development | Contributors |
+| --- | --- |
+| Mammography | W.A.G. Menaka |
+| Lung CT | J.V. Senanayake |
+| Dermoscopy | D.T. Kularathne |
+| Oral photography and histopathology | G.S.M. Gallaba and H.C.P. Kanishka |
+
 ## Run locally
 
-The **Next.js and TypeScript** interface can be explored without model weights. **FastAPI** handles image processing and **TensorFlow/Keras** inference. Trained weights and training datasets are excluded from Git.
+You can explore the Next.js interface without model weights. Running predictions requires the FastAPI backend and the corresponding TensorFlow/Keras weights. The repository excludes trained weights and training datasets. Use only de-identified sample images.
 
 From the repository root, start the frontend with Node.js and npm. In `frontend/.env.local`, set `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000` before starting so requests go to your local API.
 
@@ -58,24 +99,3 @@ py -3.12 -m venv .venv
 - **API reference** is available at [localhost:8000/docs](http://localhost:8000/docs). The optional text synopsis falls back to templates when Gemini is unavailable.
 
 </details>
-
-## Evaluation and limitations
-
-The [lung evaluation report](backend/lung_v3/runtime/reports/source_v3_equivalence.json) illustrates a trade-off. At the larger input size, the source model identified more malignant validation slices, while overall three-class accuracy fell slightly.
-
-| Input size | Accuracy across 526 labeled slices | Malignant recall |
-| --- | ---: | ---: |
-| 224 × 224 | 82.51% | 50/57 (87.72%) |
-| 512 × 512 | 81.56% | 55/57 (96.49%) |
-
-These are slice-level validation results for the lung pipeline only. The [six packaged examples](backend/lung_v3/runtime/verify_samples.py) check whether the runtime reproduces saved predictions. They do not measure accuracy on new patients. Comparable evaluation reports for the other three workflows are not included here.
-
-## Team
-
-| Contributor | Contribution |
-| --- | --- |
-| [Gimhana Menake](https://github.com/gimsonic) · [LinkedIn](https://www.linkedin.com/in/gimhana-menake-586752282/) | Project lead, full-stack development, model integration and breast imaging |
-| J. V. Senanayake | Lung imaging |
-| D. T. Kularathne | Skin imaging |
-| G. S. M. Gallaba | Oral cancer research |
-| H. C. P. Kanishka | Oral cancer research |
